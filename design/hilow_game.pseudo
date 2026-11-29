@@ -10,20 +10,39 @@
 
 START hilow_game
 
-    # Establish a valid guessing range.
-    TODO: Obtain the lower and upper bounds.
-    TODO: Repeat as needed until the bounds satisfy the requirement.
+    OUTPUT "Welcome to the Higher/Lower Game!"
 
-    # Establish the number the player is trying to guess.
-    TODO: Generate the required random number from the valid range.
+    INPUT lower_bound
+    INPUT upper_bound
 
-    # Play the game.
-    TODO: Obtain and validate a guess using the selected bounds.
-    TODO: Repeat the required game behavior until the correct guess.
-        TODO: Compare a valid guess and provide the required feedback.
-        TODO: Obtain and validate another guess when play continues.
+    WHILE lower_bound >= upper_bound
+        OUTPUT "Invalid range. Try again."
+        INPUT lower_bound
+        INPUT upper_bound
+    END WHILE
+
+    secret_number = RANDOM INTEGER BETWEEN lower_bound AND upper_bound
+
+    OUTPUT "Guess a number within your range."
+    INPUT guess
+
+    WHILE guess != secret_number
+
+        IF guess < lower_bound OR guess > upper_bound
+            OUTPUT "Guess is outside the range."
+
+        ELSE IF guess < secret_number
+            OUTPUT "Too low! Try again."
+
+        ELSE
+            OUTPUT "Too high! Try again."
+        END IF
+
+        INPUT guess
+
+    END WHILE
+
+    OUTPUT "Congratulations! You guessed correctly!"
 
 END hilow_game
 
-# === References ===
-# TODO: Add references for sources you used, or delete this line if unused.
